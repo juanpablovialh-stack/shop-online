@@ -276,10 +276,6 @@
         </div>
     </div>
 
-    <audio id="audioAlegre" preload="auto">
-        <source src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" type="audio/mpeg">
-    </audio>
-
     <script>
         function respuestaSi() {
             document.getElementById('modalSi').classList.add('active');
@@ -298,19 +294,12 @@
             // Mostrar mensaje de respuesta
             document.getElementById('mensajeRespuesta').classList.add('visible');
             
-            // Reproducir música alegre
-            const audio = document.getElementById('audioAlegre');
-            audio.play().catch(e => console.log('No se pudo reproducir audio'));
-            
             // Crear confeti
             crearConfeti();
         }
 
         function cerrarModal(modalId) {
             document.getElementById(modalId).classList.remove('active');
-            const audio = document.getElementById('audioAlegre');
-            audio.pause();
-            audio.currentTime = 0;
         }
 
         function crearConfeti() {
