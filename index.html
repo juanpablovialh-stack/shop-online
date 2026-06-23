@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres salir en una cita conmigo?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b9d 0%, #feca57 25%, #ff9ff3 50%, #54a0ff 75%, #ff6b9d 100%);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            position: relative;
+            animation: scaleIn 0.6s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #ff6b9d;
+            margin-bottom: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-si {
+            background: linear-gradient(135deg, #ff6b9d, #ff9ff3);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-si:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-no {
+            background: #e0e0e0;
+            color: #333;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-no:hover {
+            background: #d0d0d0;
+            transform: scale(0.95);
+        }
+
+        /* Modal de respuesta */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 600px;
+            animation: popIn 0.5s ease-out;
+            position: relative;
+            margin: auto;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotateX(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        .sticker-grande {
+            width: 180px;
+            height: 180px;
+            margin: 30px auto;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            animation: bounce 0.8s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Tabla de opciones */
+        .opciones-container {
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .opcion-btn {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            color: #333;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .opcion-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .mensaje-respuesta {
+            display: none;
+            font-size: 22px;
+            color: #ff6b9d;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .mensaje-respuesta.visible {
+            display: block;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff9ff3);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                opacity: 0;
+                transform: translateY(600px) rotateZ(720deg);
+            }
+        }
+
+        .titulo-no {
+            font-size: 36px;
+            color: #ff6b9d;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Quieres salir en una cita conmigo?</h1>
+        
+        <div class="buttons-container">
+            <button class="btn-si" onclick="respuestaSi()">Sí</button>
+            <button class="btn-no" onclick="respuestaNo()">No</button>
+        </div>
+    </div>
+
+    <!-- Modal para respuesta SÍ -->
+    <div class="modal" id="modalSi">
+        <div class="modal-content">
+            <div class="sticker-grande" style="background-image: url('https://i.imgur.com/OUPcJOY.png');"></div>
+            
+            <div class="opciones-container" id="opcionesContainer">
+                <button class="opcion-btn" onclick="seleccionarOpcion(1)">Caminata por la playa + comida</button>
+                <button class="opcion-btn" onclick="seleccionarOpcion(2)">Pasear por el mall + comida</button>
+                <button class="opcion-btn" onclick="seleccionarOpcion(3)">Ambas opciones + más fotos juntos</button>
+            </div>
+
+            <div class="mensaje-respuesta" id="mensajeRespuesta">Perfecto, todo listo para nuestra cita la semana libre</div>
+
+            <button class="close-btn" onclick="cerrarModal('modalSi')">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal para respuesta NO -->
+    <div class="modal" id="modalNo">
+        <div class="modal-content">
+            <div class="sticker-grande" style="background-image: url('https://i.imgur.com/sbhu390.png');"></div>
+            <div class="titulo-no">¿POR QUÉ NO TILINA?</div>
+            <button class="close-btn" onclick="cerrarModal('modalNo')">Cerrar</button>
+        </div>
+    </div>
+
+    <audio id="audioAlegre" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function respuestaSi() {
+            document.getElementById('modalSi').classList.add('active');
+            document.getElementById('opcionesContainer').style.display = 'flex';
+            document.getElementById('mensajeRespuesta').classList.remove('visible');
+        }
+
+        function respuestaNo() {
+            document.getElementById('modalNo').classList.add('active');
+        }
+
+        function seleccionarOpcion(opcion) {
+            // Ocultar opciones
+            document.getElementById('opcionesContainer').style.display = 'none';
+            
+            // Mostrar mensaje de respuesta
+            document.getElementById('mensajeRespuesta').classList.add('visible');
+            
+            // Reproducir música alegre
+            const audio = document.getElementById('audioAlegre');
+            audio.play().catch(e => console.log('No se pudo reproducir audio'));
+            
+            // Crear confeti
+            crearConfeti();
+        }
+
+        function cerrarModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            const audio = document.getElementById('audioAlegre');
+            audio.pause();
+            audio.currentTime = 0;
+        }
+
+        function crearConfeti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = ['#ff6b9d', '#feca57', '#ff9ff3', '#54a0ff'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
